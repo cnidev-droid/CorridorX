@@ -29,6 +29,28 @@ Explore the maze, find your way through the corridors, collect items and fight y
 - Minimap showing the level layout.
 - HUD displaying score, lives, health, ammunition and current weapon.
 
+## Controls
+
+| Key | Action |
+|---|---|
+| Up Arrow | Move forward |
+| Down Arrow | Move backward |
+| Left Arrow | Turn left |
+| Right Arrow | Turn right |
+| Space | Open / close doors |
+| Ctrl | Fire weapon |
+| 1, 2, 3, 4 | Select weapon |
+| F5 | Quick save |
+| F9 | Quick load |
+| R | Restart game |
+
+## Restarting the game
+
+Press **R** to restart the game.
+
+- If you have lives remaining, your score is preserved and the game restarts from the current level.
+- If you have no lives remaining, the game restarts from the first level.
+
 ## Requirements
 
 - Windows
