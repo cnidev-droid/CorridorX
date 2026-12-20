@@ -1,0 +1,108 @@
+﻿<Window x:Class="CorridorX.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CorridorX - 3D Maze"
+        Width="816"
+        Height="715"
+        WindowStartupLocation="CenterScreen"
+        Background="#202020"
+        Focusable="True">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="84"/>
+        </Grid.RowDefinitions>
+
+        <!-- Game view -->
+        <Image x:Name="GameImage"
+               Grid.Row="0"
+               Stretch="Fill"
+               RenderOptions.BitmapScalingMode="NearestNeighbor" />
+
+        <!-- Classic blue Wolf3D status bar (HUD) -->
+        <Border Grid.Row="1" Background="#000088" BorderBrush="#4466CC" BorderThickness="0,3,0,0" Padding="8,6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <!-- FLOOR -->
+                    <ColumnDefinition Width="1.4*" />
+                    <!-- SCORE -->
+                    <ColumnDefinition Width="*" />
+                    <!-- LIVES -->
+                    <ColumnDefinition Width="74" />
+                    <!-- B.J. FACE -->
+                    <ColumnDefinition Width="1.1*" />
+                    <!-- HEALTH -->
+                    <ColumnDefinition Width="*" />
+                    <!-- AMMO -->
+                    <ColumnDefinition Width="48" />
+                    <!-- KEYS -->
+                    <ColumnDefinition Width="1.3*" />
+                    <!-- WEAPON -->
+                </Grid.ColumnDefinitions>
+
+                <!-- FLOOR -->
+                <Border Grid.Column="0" Background="#000055" BorderBrush="#2244AA" BorderThickness="2" Margin="3,0">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="FLOOR" Foreground="#88AAFF" FontFamily="Consolas" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="HudFloor" Text="1" Foreground="White" FontFamily="Consolas" FontWeight="Bold" FontSize="26" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- SCORE -->
+                <Border Grid.Column="1" Background="#000055" BorderBrush="#2244AA" BorderThickness="2" Margin="3,0">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="SCORE" Foreground="#88AAFF" FontFamily="Consolas" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="HudScore" Text="0" Foreground="White" FontFamily="Consolas" FontWeight="Bold" FontSize="26" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- LIVES -->
+                <Border Grid.Column="2" Background="#000055" BorderBrush="#2244AA" BorderThickness="2" Margin="3,0">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="LIVES" Foreground="#88AAFF" FontFamily="Consolas" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="HudLives" Text="3" Foreground="White" FontFamily="Consolas" FontWeight="Bold" FontSize="26" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- B.J. BLAZKOWICZ FACE (draw in pixelstil) -->
+                <Border Grid.Column="3" Background="#000044" BorderBrush="#5577DD" BorderThickness="2" Margin="3,0">
+                    <Image x:Name="HudFaceImage" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                </Border>
+
+                <!-- HEALTH -->
+                <Border Grid.Column="4" Background="#000055" BorderBrush="#2244AA" BorderThickness="2" Margin="3,0">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="HEALTH" Foreground="#88AAFF" FontFamily="Consolas" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="HudHealth" Text="100%" Foreground="White" FontFamily="Consolas" FontWeight="Bold" FontSize="26" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- AMMO -->
+                <Border Grid.Column="5" Background="#000055" BorderBrush="#2244AA" BorderThickness="2" Margin="3,0">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="AMMO" Foreground="#88AAFF" FontFamily="Consolas" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="HudAmmo" Text="8" Foreground="White" FontFamily="Consolas" FontWeight="Bold" FontSize="26" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- KEYS (Gold & Silver) -->
+                <Border Grid.Column="6" Background="#000055" BorderBrush="#2244AA" BorderThickness="2" Margin="3,0">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock x:Name="HudGoldKey" Text="🔑" Foreground="#FFD700" FontSize="18" Opacity="0.15" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="HudSilverKey" Text="🔑" Foreground="#D8E0E8" FontSize="18" Opacity="0.15" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- CURRENT WEAPON -->
+                <Border Grid.Column="7" Background="#000055" BorderBrush="#2244AA" BorderThickness="2" Margin="3,0">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="WEAPON" Foreground="#88AAFF" FontFamily="Consolas" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="HudWeapon" Text="PISTOL" Foreground="#FFDD44" FontFamily="Consolas" FontWeight="Bold" FontSize="18" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

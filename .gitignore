@@ -1,0 +1,9 @@
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# Original Wolfenstein data
+Wolf3DData/
+*.WL1
